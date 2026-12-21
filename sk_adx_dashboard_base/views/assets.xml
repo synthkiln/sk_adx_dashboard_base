@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="sk_adx_dashboard_base backend assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/sk_adx_dashboard_base/static/src/legacy/adx_dashboard.js"/>
+            <link rel="stylesheet" type="text/css" href="/sk_adx_dashboard_base/static/src/legacy/adx_dashboard.css"/>
+        </xpath>
+    </template>
+    <template id="assets_tests" name="sk_adx_dashboard_base test assets" inherit_id="web.assets_tests">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/sk_adx_dashboard_base/static/tests/tours/adx_dashboard_tour_utils.js"/>
+            <script type="text/javascript" src="/sk_adx_dashboard_base/static/tests/tours/adx_dashboard_demo_tour.js"/>
+        </xpath>
+    </template>
+</odoo>
