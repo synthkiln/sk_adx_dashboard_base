@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 10.0: each app has its own settings model and form -->
+    <record id="adx_dashboard_config_settings_view_form" model="ir.ui.view">
+        <field name="name">adx.dashboard.config.settings.view.form</field>
+        <field name="model">adx.dashboard.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Dashboards" class="oe_form_configuration">
+                <header>
+                    <button string="Apply" type="object" name="execute" class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel" class="oe_link"/>
+                </header>
+                <div name="sk_adx_dashboard_base">
+                    <group string="Indicators" name="adx_indicators">
+                        <field name="adx_otd_target" string="On-time delivery target"
+                               help="Target shown on the on-time delivery gauges (%)."/>
+                        <field name="adx_early_is_on_time"
+                               help="A delivery done before its deadline counts as on time."/>
+                        <field name="adx_dead_stock_days" string="Dead stock"
+                               help="Products in stock without outgoing move for this number of days."/>
+                        <field name="adx_cost_variance_pct" string="Cost variance alert"
+                               help="Manufacturing orders above or below the expected cost by more than this percentage are listed."/>
+                    </group>
+                    <group string="Performance" name="adx_performance">
+                        <field name="adx_cache_ttl" string="Cache duration"
+                               help="Seconds a dashboard result is reused for the same user and filters. 0 disables the cache."/>
+                    </group>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_adx_dashboard_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">adx.dashboard.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+</odoo>

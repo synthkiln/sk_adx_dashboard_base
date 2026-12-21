@@ -1,0 +1,48 @@
+.o_adx_dashboard { background-color: #f5f5f5; height: 100%; overflow: auto; }
+.o_adx_dashboard .o_adx_header { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 16px;
+    border-bottom: 1px solid #dee2e6; background: #fff; }
+.o_adx_dashboard .o_adx_header > * { margin: 2px 6px 2px 0; }
+.o_adx_dashboard .o_adx_title { margin: 0 16px 0 0; }
+.o_adx_dashboard .o_adx_filter_bar { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; }
+.o_adx_dashboard .o_adx_filter_bar > * { margin: 2px 6px 2px 0; }
+.o_adx_dashboard .o_adx_select { width: auto; display: inline-block; height: auto; padding: 2px 6px; font-size: 0.9em; }
+.o_adx_dashboard .o_adx_multi { position: relative; display: inline-block; }
+.o_adx_dashboard .o_adx_multi_menu { position: absolute; z-index: 10; min-width: 200px; max-height: 320px; overflow: auto;
+    background: #fff; border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.12); padding: 4px 0; }
+.o_adx_dashboard .o_adx_multi_menu > a { display: block; padding: 4px 12px; cursor: pointer; color: inherit; white-space: nowrap; }
+.o_adx_dashboard .o_adx_multi_menu > a:hover { background: #f0f0f0; text-decoration: none; }
+.o_adx_dashboard .o_adx_multi_clear { border-top: 1px solid #dee2e6; }
+.o_adx_dashboard .o_adx_grid { padding: 16px; }
+.o_adx_dashboard .o_adx_row { display: flex; flex-wrap: wrap; margin: 0 -8px 16px; }
+.o_adx_dashboard .o_adx_col { padding: 0 8px 16px; box-sizing: border-box; }
+.o_adx_dashboard .o_adx_span_3 { width: 25%; } .o_adx_dashboard .o_adx_span_4 { width: 33.333%; }
+.o_adx_dashboard .o_adx_span_6 { width: 50%; } .o_adx_dashboard .o_adx_span_8 { width: 66.666%; }
+.o_adx_dashboard .o_adx_span_12 { width: 100%; }
+@media (max-width: 991px) { .o_adx_dashboard .o_adx_kpis .o_adx_col { width: 50%; } .o_adx_dashboard .o_adx_blocks .o_adx_col { width: 100%; } }
+@media (max-width: 767px) { .o_adx_dashboard .o_adx_col { width: 100% !important; } }
+.o_adx_dashboard .o_adx_card { background: #fff; border: 1px solid #dee2e6; border-radius: 4px; padding: 16px; height: 100%;
+    min-height: 8rem; display: flex; flex-direction: column; box-sizing: border-box; }
+.o_adx_dashboard .o_adx_chart, .o_adx_dashboard .o_adx_gauge, .o_adx_dashboard .o_adx_table, .o_adx_dashboard .o_adx_heatmap { min-height: 20rem; }
+.o_adx_dashboard .o_adx_card_title { color: #6c757d; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 8px; }
+.o_adx_dashboard .o_adx_table_head { display: flex; align-items: center; }
+.o_adx_dashboard .o_adx_table_head .o_adx_card_title { flex: 1 1 auto; margin: 0; }
+.o_adx_dashboard .o_adx_muted { color: #6c757d; }
+.o_adx_dashboard .o_adx_faded { opacity: 0.5; }
+.o_adx_dashboard .o_adx_clickable { cursor: pointer; }
+.o_adx_dashboard .o_adx_kpi_value { font-size: 1.75em; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o_adx_dashboard .o_adx_kpi_body:hover .o_adx_kpi_value { color: #714B67; }
+.o_adx_dashboard .o_adx_kpi_meta > span, .o_adx_dashboard .o_adx_kpi_sub > span { margin-right: 10px; font-size: 0.9em; }
+.o_adx_dashboard .o_adx_sparkline { height: 2.5rem; margin-top: 8px; position: relative; }
+.o_adx_dashboard .o_adx_canvas_wrapper { position: relative; min-height: 15rem; flex: 1 1 auto; }
+.o_adx_dashboard .o_adx_gauge_body { position: relative; flex: 1 1 auto; }
+.o_adx_dashboard .o_adx_gauge_value { position: absolute; left: 0; right: 0; bottom: 1.5rem; text-align: center; }
+.o_adx_dashboard .o_adx_sortable { cursor: pointer; user-select: none; }
+.o_adx_dashboard .o_adx_truncate { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.o_adx_dashboard .o_adx_nowrap { white-space: nowrap; }
+.o_adx_dashboard .o_adx_small { font-size: 0.85em; }
+.o_adx_dashboard .o_adx_empty, .o_adx_dashboard .o_adx_empty_text { display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; color: #6c757d; flex: 1 1 auto; padding: 16px; }
+.o_adx_dashboard .o_adx_skeleton { min-height: 3rem; flex: 1 1 auto; border-radius: 4px;
+    background: linear-gradient(90deg, #e9ecef 25%, #f8f9fa 50%, #e9ecef 75%); background-size: 200% 100%;
+    animation: o_adx_shimmer 1.2s infinite linear; }
+@keyframes o_adx_shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
