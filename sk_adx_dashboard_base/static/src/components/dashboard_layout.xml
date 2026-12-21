@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.DashboardLayout" owl="1">
+        <div class="o_adx_dashboard o_action h-100 overflow-auto">
+            <div class="o_adx_header d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom bg-view">
+                <h4 class="mb-0 me-3" t-esc="props.title"/>
+                <div class="flex-grow-1"><t t-slot="filters"/></div>
+                <span t-if="props.lastUpdate" class="small text-muted d-none d-md-inline" t-esc="props.lastUpdate"/>
+                <select class="form-select form-select-sm w-auto o_adx_auto_refresh" title="Auto refresh"
+                        t-on-change="onAutoRefreshChange">
+                    <option t-foreach="intervals" t-as="minutes" t-key="minutes" t-att-value="minutes"
+                            t-att-selected="props.autoRefresh === minutes">
+                        <t t-if="minutes">Every <t t-esc="minutes"/> min</t><t t-else="">Auto refresh: off</t>
+                    </option>
+                </select>
+                <button class="btn btn-sm btn-primary o_adx_refresh" t-on-click="() => props.onRefresh()" title="Refresh">
+                    <i t-attf-class="fa fa-refresh {{ props.loading ? 'fa-spin' : '' }}"/>
+                </button>
+            </div>
+            <div class="o_adx_grid p-3"><t t-slot="default"/></div>
+        </div>
+    </t>
+</templates>

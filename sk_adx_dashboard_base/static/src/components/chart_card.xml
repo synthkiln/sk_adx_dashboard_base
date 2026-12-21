@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.ChartCard" owl="1">
+        <CardBoundary title="data.title" loading="props.loading" available="data.available !== false"
+                      reason="data.reason" error="data.error" className="'o_adx_chart'">
+            <div t-if="isEmpty" class="text-center text-muted my-auto py-4">No data for this period.</div>
+            <div t-else="" class="o_adx_canvas_wrapper flex-grow-1" t-att-data-chart="data.key">
+                <canvas t-ref="canvas"/>
+            </div>
+        </CardBoundary>
+    </t>
+</templates>

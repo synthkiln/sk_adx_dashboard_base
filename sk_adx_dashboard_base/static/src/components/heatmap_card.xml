@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.HeatmapCard" owl="1">
+        <CardBoundary title="heatmap.title" loading="props.loading" available="heatmap.available !== false"
+                      reason="heatmap.reason" error="heatmap.error" className="'o_adx_heatmap'">
+            <div t-if="!(heatmap.rows || []).length" class="text-center text-muted my-auto py-4">No data for this period.</div>
+            <div t-else="" class="table-responsive" t-att-data-chart="heatmap.key">
+                <table class="table table-sm table-bordered mb-0 small">
+                    <thead>
+                        <tr>
+                            <th/>
+                            <th t-foreach="heatmap.labels" t-as="label" t-key="label_index" class="text-center text-nowrap" t-esc="label"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="heatmap.rows" t-as="row" t-key="row_index">
+                            <th class="text-nowrap" t-esc="row.label"/>
+                            <td t-foreach="row.values" t-as="value" t-key="value_index" class="text-center o_adx_clickable"
+                                t-att-style="cellStyle(value)" t-on-click="() => this.open(row, value_index)"
+                                t-esc="format(value)"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </CardBoundary>
+    </t>
+</templates>

@@ -1,0 +1,81 @@
+.o_adx_dashboard {
+    background-color: $o-webclient-background-color;
+
+    .o_adx_row {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: map-get($spacers, 3);
+        margin-bottom: map-get($spacers, 3);
+    }
+    @for $i from 1 through 12 {
+        .o_adx_span_#{$i} {
+            grid-column: span #{$i};
+        }
+    }
+    // tablet: 2 KPI per row, blocks full width; mobile: 1 card per row
+    @include media-breakpoint-down(lg) {
+        .o_adx_kpis .o_adx_col {
+            grid-column: span 6;
+        }
+        .o_adx_blocks .o_adx_col {
+            grid-column: span 12;
+        }
+    }
+    @include media-breakpoint-down(md) {
+        .o_adx_col {
+            grid-column: span 12 !important;
+        }
+    }
+
+    .o_adx_card {
+        min-height: 8rem;
+        border-color: $border-color;
+    }
+    .o_adx_chart,
+    .o_adx_gauge,
+    .o_adx_table,
+    .o_adx_heatmap {
+        min-height: 20rem;
+    }
+    .o_adx_card_title {
+        font-size: $font-size-sm;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .o_adx_clickable {
+        cursor: pointer;
+    }
+    .o_adx_kpi_body:hover .o_adx_kpi_value {
+        color: $o-brand-primary;
+    }
+    .o_adx_sparkline {
+        height: 2.5rem;
+    }
+    .o_adx_canvas_wrapper {
+        position: relative;
+        min-height: 15rem;
+    }
+    .o_adx_gauge_value {
+        bottom: 1.5rem;
+    }
+    .o_adx_sortable {
+        cursor: pointer;
+        user-select: none;
+    }
+    .o_adx_skeleton {
+        min-height: 3rem;
+        border-radius: $border-radius;
+        background: linear-gradient(90deg, $gray-200 25%, $gray-100 50%, $gray-200 75%);
+        background-size: 200% 100%;
+        animation: o_adx_shimmer 1.2s infinite linear;
+    }
+}
+
+@keyframes o_adx_shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
