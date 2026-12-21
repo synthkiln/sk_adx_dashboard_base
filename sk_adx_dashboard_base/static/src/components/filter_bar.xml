@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.FilterBar">
+        <div class="o_adx_filter_bar d-flex flex-wrap align-items-center gap-2">
+            <select class="form-select form-select-sm w-auto o_adx_period" t-on-change="(ev) => this.onSelect('period', ev)">
+                <option t-foreach="this.periods" t-as="p" t-key="p[0]" t-att-value="p[0]"
+                        t-att-selected="this.props.filters.period === p[0]" t-out="p[1]"/>
+            </select>
+            <t t-if="this.props.filters.period === 'custom'">
+                <input type="date" class="form-control form-control-sm w-auto o_adx_date_from"
+                       t-att-value="this.props.filters.date_from" t-on-change="(ev) => this.onSelect('date_from', ev)"/>
+                <span>→</span>
+                <input type="date" class="form-control form-control-sm w-auto o_adx_date_to"
+                       t-att-value="this.props.filters.date_to" t-on-change="(ev) => this.onSelect('date_to', ev)"/>
+            </t>
+            <select class="form-select form-select-sm w-auto o_adx_compare" t-on-change="(ev) => this.onSelect('compare', ev)">
+                <option t-foreach="this.compares" t-as="c" t-key="c[0]" t-att-value="c[0]"
+                        t-att-selected="this.props.filters.compare === c[0]" t-out="c[1]"/>
+            </select>
+            <Dropdown t-foreach="this.multiFilters" t-as="filter" t-key="filter.key">
+                <button t-attf-class="btn btn-sm btn-light o_adx_filter_{{ filter.key }}">
+                    <i class="oi me-1" data-icon="filter_alt"/><t t-out="this.selectedLabel(filter)"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-foreach="filter.options" t-as="option" t-key="option.id"
+                                  onSelected="() => this.toggle(filter, option)" closingMode="'none'">
+                        <i class="oi oi-fw me-1" t-att-data-icon="this.isSelected(filter, option) ? 'check' : ''"/>
+                        <t t-out="option.name"/>
+                    </DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <DropdownItem onSelected="() => this.clear(filter)">All</DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

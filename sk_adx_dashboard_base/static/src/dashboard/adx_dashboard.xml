@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.ADXDashboard">
+        <DashboardLayout title="this.title" loading="this.state.loading" autoRefresh="this.state.autoRefresh"
+                         lastUpdate="this.state.lastUpdate" onRefresh.bind="this.load" onAutoRefresh.bind="this.onAutoRefresh">
+            <t t-set-slot="filters">
+                <FilterBar filters="this.state.filters" options="this.state.options" enabled="this.enabledFilters"
+                           onChange.bind="this.onFiltersChange"/>
+            </t>
+            <div t-if="this.state.error" class="o_adx_dashboard_error card"><EmptyState reason="this.state.error" error="true"/></div>
+            <t t-else="">
+                <div class="o_adx_row o_adx_kpis">
+                    <div t-foreach="this.kpis" t-as="kpi" t-key="kpi.key" t-attf-class="o_adx_col o_adx_span_{{ kpi.span }}">
+                        <CardErrorBoundary>
+                            <KpiCard kpi="kpi" currencyId="this.currencyId" loading="this.skeleton"/>
+                        </CardErrorBoundary>
+                    </div>
+                </div>
+                <div class="o_adx_row o_adx_blocks">
+                    <div t-foreach="this.blocks" t-as="block" t-key="block.key" t-attf-class="o_adx_col o_adx_span_{{ block.span }}">
+                        <CardErrorBoundary>
+                            <TableCard t-if="block.type === 'table'" table="block.payload" currencyId="this.currencyId"
+                                       loading="this.skeleton" onRefresh.bind="this.load"/>
+                            <GaugeCard t-elif="block.payload.type === 'gauge'" gauge="block.payload" currencyId="this.currencyId"
+                                       loading="this.skeleton"/>
+                            <HeatmapCard t-elif="block.payload.type === 'heatmap'" heatmap="block.payload" currencyId="this.currencyId"
+                                         loading="this.skeleton"/>
+                            <ChartCard t-else="" chart="block.payload" currencyId="this.currencyId"
+                                       loading="this.skeleton"/>
+                        </CardErrorBoundary>
+                    </div>
+                </div>
+            </t>
+        </DashboardLayout>
+    </t>
+</templates>

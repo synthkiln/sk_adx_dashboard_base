@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.EmptyState">
+        <div class="o_adx_empty d-flex flex-column align-items-center justify-content-center text-center text-muted h-100 p-3">
+            <i t-attf-class="oi oi-2x mb-2 {{ this.props.error ? 'text-warning' : 'opacity-50' }}" t-att-data-icon="this.props.error ? 'warning' : 'bar_chart'"/>
+            <span t-if="this.props.reason" t-out="this.props.reason"/>
+            <span t-else="">No data for this period.</span>
+        </div>
+    </t>
+</templates>

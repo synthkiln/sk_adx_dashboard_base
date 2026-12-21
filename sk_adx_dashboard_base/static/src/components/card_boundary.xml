@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.CardBoundary">
+        <div t-attf-class="o_adx_card card h-100 {{ this.props.className }} {{ this.props.loading ? 'o_adx_loading' : '' }}">
+            <div class="card-body d-flex flex-column">
+                <h6 t-if="this.props.title" class="o_adx_card_title text-muted mb-2" t-out="this.props.title"/>
+                <div t-if="this.props.loading" class="o_adx_skeleton flex-grow-1"/>
+                <EmptyState t-elif="this.state.crashed" reason="this.crashReason" error="true"/>
+                <EmptyState t-elif="!this.props.available" reason="this.props.reason" error="this.props.error"/>
+                <t t-else="" t-call-slot="default"/>
+            </div>
+        </div>
+    </t>
+</templates>

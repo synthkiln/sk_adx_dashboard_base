@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dashboard_root" name="Dashboards" sequence="1"
+              web_icon="sk_adx_dashboard_base,static/description/icon.png"
+              groups="group_dashboard_user"/>
+
+    <!-- Executive and Finance live here: menu groups are OR-ed, nesting gives "manager AND ..." (D-13) -->
+    <menuitem id="menu_dashboard_management" name="Management" parent="menu_dashboard_root" sequence="5"
+              groups="group_dashboard_manager"/>
+
+    <menuitem id="menu_dashboard_configuration" name="Configuration" parent="menu_dashboard_root" sequence="100"
+              groups="base.group_system"/>
+    <menuitem id="menu_dashboard_settings" name="Settings" parent="menu_dashboard_configuration"
+              action="action_adx_dashboard_settings" sequence="10"/>
+</odoo>

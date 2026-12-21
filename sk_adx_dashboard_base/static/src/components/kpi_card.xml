@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.KpiCard">
+        <t t-set="kpi" t-value="this.kpi"/>
+        <CardBoundary title="kpi.label" loading="this.props.loading" available="kpi.available !== false"
+                      reason="kpi.reason" error="kpi.error" className="'o_adx_kpi'">
+            <div t-attf-class="o_adx_kpi_body {{ kpi.action ? 'o_adx_clickable' : '' }}" t-on-click="this.onClick"
+                 t-att-data-kpi="kpi.key" role="button" t-att-title="kpi.action ? kpi.action.name : ''">
+                <div class="o_adx_kpi_value fs-3 fw-bold text-truncate" t-out="this.format(kpi.value)"/>
+                <div class="d-flex flex-wrap gap-2 small">
+                    <span t-if="this.deltaText" t-att-class="this.deltaClass" t-out="this.deltaText"/>
+                    <span t-if="kpi.previous !== null and kpi.previous !== undefined" class="text-muted" t-out="this.previousText"/>
+                    <span t-if="kpi.target !== null and kpi.target !== undefined" class="text-muted">
+                        <i class="oi me-1" data-icon="push_pin"/><t t-out="this.format(kpi.target, true)"/>
+                    </span>
+                </div>
+                <div t-if="kpi.sub and kpi.sub.length" class="o_adx_kpi_sub small text-muted mt-1">
+                    <span t-foreach="kpi.sub" t-as="sub" t-key="sub_index" class="me-3">
+                        <t t-out="sub.label"/>: <b t-out="this.formatSub(sub)"/>
+                    </span>
+                </div>
+                <div t-if="kpi.trend" class="o_adx_sparkline mt-2"><canvas t-ref="this.sparkRef"/></div>
+            </div>
+        </CardBoundary>
+    </t>
+</templates>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.CardErrorBoundary">
+        <div t-if="this.state.error" class="o_adx_card card h-100"><EmptyState reason="this.reason" error="true"/></div>
+        <t t-else="" t-call-slot="default"/>
+    </t>
+</templates>

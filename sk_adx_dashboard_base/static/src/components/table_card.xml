@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.TableCard">
+        <t t-set="table" t-value="this.table"/>
+        <CardBoundary loading="this.props.loading" available="table.available !== false"
+                      reason="table.reason" error="table.error" className="'o_adx_table'">
+            <div class="d-flex align-items-center mb-2">
+                <h6 class="o_adx_card_title text-muted mb-0 flex-grow-1" t-out="table.title"/>
+                <button class="btn btn-link btn-sm o_adx_export" t-on-click="this.export" title="Export to Excel">
+                    <i class="oi" data-icon="download"/>
+                </button>
+            </div>
+            <div t-if="!this.rows.length" class="text-center text-muted my-auto py-4">No data for this period.</div>
+            <div t-else="" class="table-responsive" t-att-data-table="table.key">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th t-foreach="table.columns" t-as="column" t-key="column.name"
+                                t-attf-class="o_adx_sortable {{ ['char', 'date'].includes(column.format) ? '' : 'text-end' }}"
+                                t-on-click="() => this.sort(column)">
+                                <t t-out="column.label"/>
+                                <i t-if="this.state.sortBy === column.name" class="oi ms-1" t-att-data-icon="this.state.asc ? 'arrow_drop_up' : 'arrow_drop_down'"/>
+                            </th>
+                            <th t-if="this.hasButtons"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.rows" t-as="row" t-key="row_index" t-on-click="() => this.openRow(row)"
+                            t-att-class="row._action ? 'o_adx_clickable' : ''">
+                            <td t-foreach="table.columns" t-as="column" t-key="column.name"
+                                t-att-class="['char', 'date'].includes(column.format) ? 'text-truncate' : 'text-end text-nowrap'"
+                                t-out="this.format(row[column.name], column)"/>
+                            <td t-if="this.hasButtons" class="text-end text-nowrap">
+                                <button t-if="row._button" class="btn btn-sm btn-secondary o_adx_row_button"
+                                        t-on-click.stop="() => this.onButton(row)" t-out="row._button.label"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button t-if="this.hasMore" class="btn btn-link btn-sm" t-on-click="this.toggleShowAll">
+                    <t t-if="this.state.showAll">Show less</t><t t-else="">Show all</t>
+                </button>
+            </div>
+        </CardBoundary>
+    </t>
+</templates>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.GaugeCard">
+        <t t-set="gauge" t-value="this.gauge"/>
+        <CardBoundary title="gauge.title" loading="this.props.loading" available="gauge.available !== false"
+                      reason="gauge.reason" error="gauge.error" className="'o_adx_gauge'">
+            <div t-attf-class="o_adx_gauge_body position-relative flex-grow-1 {{ gauge.action ? 'o_adx_clickable' : '' }}"
+                 t-on-click="this.onClick" t-att-data-chart="gauge.key">
+                <div class="o_adx_canvas_wrapper"><canvas t-ref="this.canvasRef"/></div>
+                <div class="o_adx_gauge_value position-absolute start-50 translate-middle-x text-center">
+                    <div class="fs-3 fw-bold" t-out="this.format(gauge.value)"/>
+                    <div t-if="gauge.target !== null and gauge.target !== undefined" class="small text-muted">
+                        <i class="oi me-1" data-icon="push_pin"/><t t-out="this.format(gauge.target)"/>
+                    </div>
+                </div>
+            </div>
+        </CardBoundary>
+    </t>
+</templates>
