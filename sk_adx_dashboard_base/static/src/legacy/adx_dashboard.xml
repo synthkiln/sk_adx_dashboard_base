@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sk_adx_dashboard_base.Dashboard">
+        <div class="o_adx_dashboard o_action"/>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.DashboardBody">
+        <div class="o_adx_header">
+            <h4 class="o_adx_title" t-esc="widget.title"/>
+            <div class="o_adx_filter_bar">
+                <select class="form-control o_adx_select o_adx_period">
+                    <t t-foreach="widget.periods" t-as="p">
+                        <option t-att-value="p[0]" t-att-selected="widget.filters.period === p[0] ? 'selected' : undefined"><t t-esc="p[1]"/></option>
+                    </t>
+                </select>
+                <t t-if="widget.filters.period === 'custom'">
+                    <input type="date" class="form-control o_adx_select o_adx_date_from" t-att-value="widget.filters.date_from"/>
+                    <span>→</span>
+                    <input type="date" class="form-control o_adx_select o_adx_date_to" t-att-value="widget.filters.date_to"/>
+                </t>
+                <select class="form-control o_adx_select o_adx_compare">
+                    <t t-foreach="widget.compares" t-as="c">
+                        <option t-att-value="c[0]" t-att-selected="widget.filters.compare === c[0] ? 'selected' : undefined"><t t-esc="c[1]"/></option>
+                    </t>
+                </select>
+                <t t-foreach="widget.multiFilters()" t-as="filter">
+                    <div class="o_adx_multi">
+                        <button type="button" t-attf-class="btn btn-sm btn-default btn-light o_adx_multi_toggle o_adx_filter_#{filter.key}"
+                                t-att-data-key="filter.key">
+                            <i class="fa fa-filter"/> <t t-esc="widget.selectedLabel(filter)"/>
+                        </button>
+                        <div t-attf-class="o_adx_multi_menu #{widget.openMulti === filter.key ? '' : 'o_hidden'}" t-att-data-key="filter.key">
+                            <t t-foreach="filter.options" t-as="option">
+                                <a class="o_adx_multi_option" t-att-data-key="filter.key" t-att-data-id="option.id">
+                                    <i t-attf-class="fa fa-fw #{widget.isSelected(filter.key, option.id) ? 'fa-check' : ''}"/>
+                                    <t t-esc="option.name"/>
+                                </a>
+                            </t>
+                            <a class="o_adx_multi_clear" t-att-data-key="filter.key">All</a>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <span t-if="widget.lastUpdate" class="o_adx_muted o_adx_last_update" t-esc="widget.lastUpdate"/>
+            <select class="form-control o_adx_select o_adx_auto_refresh" title="Auto refresh">
+                <t t-foreach="widget.intervals" t-as="minutes">
+                    <option t-att-value="minutes" t-att-selected="widget.autoRefresh === minutes ? 'selected' : undefined">
+                        <t t-if="minutes">Every <t t-esc="minutes"/> min</t><t t-if="!minutes">Auto refresh: off</t>
+                    </option>
+                </t>
+            </select>
+            <button type="button" class="btn btn-sm btn-primary o_adx_refresh" title="Refresh">
+                <i t-attf-class="fa fa-refresh #{widget.loading ? 'fa-spin' : ''}"/>
+            </button>
+        </div>
+        <div class="o_adx_grid">
+            <div t-if="widget.error" class="o_adx_card o_adx_dashboard_error">
+                <t t-call="sk_adx_dashboard_base.EmptyState"><t t-set="reason" t-value="widget.error"/><t t-set="error" t-value="true"/></t>
+            </div>
+            <t t-if="!widget.error">
+                <div class="o_adx_row o_adx_kpis">
+                    <t t-foreach="widget.kpis()" t-as="kpi">
+                        <div t-attf-class="o_adx_col o_adx_span_#{kpi.span}"><t t-call="sk_adx_dashboard_base.KpiCard"/></div>
+                    </t>
+                </div>
+                <div class="o_adx_row o_adx_blocks">
+                    <t t-foreach="widget.blocks()" t-as="block">
+                        <div t-attf-class="o_adx_col o_adx_span_#{block.span}">
+                            <t t-set="card" t-value="block.payload"/>
+                            <t t-if="block.type === 'table'" t-call="sk_adx_dashboard_base.TableCard"/>
+                            <t t-if="block.type !== 'table' and card.type === 'gauge'" t-call="sk_adx_dashboard_base.GaugeCard"/>
+                            <t t-if="block.type !== 'table' and card.type === 'heatmap'" t-call="sk_adx_dashboard_base.HeatmapCard"/>
+                            <t t-if="block.type !== 'table' and card.type !== 'gauge' and card.type !== 'heatmap'" t-call="sk_adx_dashboard_base.ChartCard"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.EmptyState">
+        <div class="o_adx_empty">
+            <i t-attf-class="fa fa-2x #{error ? 'fa-exclamation-triangle text-warning' : 'fa-bar-chart o_adx_faded'}"/>
+            <span t-if="reason" t-esc="reason"/>
+            <span t-if="!reason">No data for this period.</span>
+        </div>
+    </t>
+
+    <!-- card frame: title, skeleton, unavailable state; the body comes from `0` -->
+    <t t-name="sk_adx_dashboard_base.Card">
+        <div t-attf-class="o_adx_card #{cardClass} #{skeleton ? 'o_adx_loading' : ''}">
+            <h6 t-if="title" class="o_adx_card_title" t-esc="title"/>
+            <div t-if="skeleton" class="o_adx_skeleton"/>
+            <t t-if="!skeleton and available === false" t-call="sk_adx_dashboard_base.EmptyState">
+                <t t-set="reason" t-value="card.reason"/><t t-set="error" t-value="card.error"/>
+            </t>
+            <t t-if="!skeleton and available !== false" t-out="0"/>
+        </div>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.KpiCard">
+        <t t-set="card" t-value="kpi"/>
+        <t t-call="sk_adx_dashboard_base.Card">
+            <t t-set="cardClass" t-value="'o_adx_kpi'"/><t t-set="title" t-value="kpi.label"/>
+            <t t-set="skeleton" t-value="kpi.skeleton"/><t t-set="available" t-value="kpi.available"/>
+            <t t-set="delta" t-value="widget.kpiDelta(kpi)"/>
+            <div t-attf-class="o_adx_kpi_body #{kpi.action ? 'o_adx_clickable' : ''}" t-att-data-kpi="kpi.key"
+                 role="button" t-att-title="kpi.action ? kpi.action.name : ''">
+                <div class="o_adx_kpi_value" t-esc="widget.format(kpi.value, kpi.format)"/>
+                <div class="o_adx_kpi_meta">
+                    <span t-if="delta.text" t-att-class="delta.cls" t-esc="delta.text"/>
+                    <span t-if="kpi.previous !== null and kpi.previous !== undefined" class="o_adx_muted" t-esc="widget.vsText(kpi)"/>
+                    <span t-if="kpi.target !== null and kpi.target !== undefined" class="o_adx_muted">
+                        <i class="fa fa-bullseye"/> <t t-esc="widget.format(kpi.target, kpi.format, true)"/>
+                    </span>
+                </div>
+                <div t-if="kpi.sub and kpi.sub.length" class="o_adx_kpi_sub o_adx_muted">
+                    <t t-foreach="kpi.sub" t-as="sub">
+                        <span><t t-esc="sub.label"/>: <b t-esc="widget.format(sub.value, sub.format || kpi.format)"/></span>
+                    </t>
+                </div>
+                <div t-if="kpi.trend" class="o_adx_sparkline"><canvas t-att-data-spark="kpi.key"/></div>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.ChartCard">
+        <t t-call="sk_adx_dashboard_base.Card">
+            <t t-set="cardClass" t-value="'o_adx_chart'"/><t t-set="title" t-value="card.title"/>
+            <t t-set="skeleton" t-value="block.skeleton"/><t t-set="available" t-value="card.available"/>
+            <div class="o_adx_canvas_wrapper" t-att-data-chart="block.key"><canvas t-att-data-chart="block.key"/></div>
+        </t>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.GaugeCard">
+        <t t-call="sk_adx_dashboard_base.Card">
+            <t t-set="cardClass" t-value="'o_adx_gauge'"/><t t-set="title" t-value="card.title"/>
+            <t t-set="skeleton" t-value="block.skeleton"/><t t-set="available" t-value="card.available"/>
+            <div t-attf-class="o_adx_gauge_body #{card.action ? 'o_adx_clickable' : ''}" t-att-data-chart="block.key">
+                <div class="o_adx_canvas_wrapper" t-att-data-chart="block.key"><canvas t-att-data-chart="block.key"/></div>
+                <div class="o_adx_gauge_value">
+                    <div class="o_adx_kpi_value" t-esc="widget.format(card.value, card.format)"/>
+                    <div t-if="card.target !== null and card.target !== undefined" class="o_adx_muted">
+                        <i class="fa fa-bullseye"/> <t t-esc="widget.format(card.target, card.format)"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.HeatmapCard">
+        <t t-call="sk_adx_dashboard_base.Card">
+            <t t-set="cardClass" t-value="'o_adx_heatmap'"/><t t-set="title" t-value="card.title"/>
+            <t t-set="skeleton" t-value="block.skeleton"/><t t-set="available" t-value="card.available"/>
+            <div t-if="!(card.rows || []).length" class="o_adx_empty_text">No data for this period.</div>
+            <div t-if="(card.rows || []).length" class="table-responsive" t-att-data-chart="block.key">
+                <table class="table table-sm table-condensed table-bordered o_adx_small">
+                    <thead><tr><th/><t t-foreach="card.labels" t-as="label"><th class="text-center" t-esc="label"/></t></tr></thead>
+                    <tbody>
+                        <t t-foreach="card.rows" t-as="row">
+                            <tr>
+                                <th t-esc="row.label"/>
+                                <t t-foreach="row.values" t-as="value">
+                                    <td class="text-center o_adx_clickable o_adx_heat_cell" t-att-data-chart="block.key"
+                                        t-att-data-row="row_index" t-att-data-col="value_index"
+                                        t-att-style="widget.heatStyle(card, value)"
+                                        t-esc="value ? widget.format(value, card.format) : ''"/>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="sk_adx_dashboard_base.TableCard">
+        <t t-call="sk_adx_dashboard_base.Card">
+            <t t-set="cardClass" t-value="'o_adx_table'"/><t t-set="title" t-value="false"/>
+            <t t-set="skeleton" t-value="block.skeleton"/><t t-set="available" t-value="card.available"/>
+            <t t-set="rows" t-value="widget.tableRows(card)"/><t t-set="state" t-value="widget.tableState(card)"/>
+            <div class="o_adx_table_head">
+                <h6 class="o_adx_card_title" t-esc="card.title"/>
+                <button type="button" class="btn btn-link btn-sm o_adx_export" t-att-data-table="block.key" title="Export to Excel">
+                    <i class="fa fa-file-excel-o"/>
+                </button>
+            </div>
+            <div t-if="!rows.length" class="o_adx_empty_text">No data for this period.</div>
+            <div t-if="rows.length" class="table-responsive" t-att-data-table="block.key">
+                <table class="table table-sm table-condensed table-hover">
+                    <thead>
+                        <tr>
+                            <t t-foreach="card.columns" t-as="column">
+                                <th t-attf-class="o_adx_sortable #{widget.isText(column) ? '' : 'text-right'}"
+                                    t-att-data-table="block.key" t-att-data-column="column.name">
+                                    <t t-esc="column.label"/>
+                                    <i t-if="state.sortBy === column.name" t-attf-class="fa fa-caret-#{state.asc ? 'up' : 'down'}"/>
+                                </th>
+                            </t>
+                            <th t-if="widget.hasButtons(card)"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="rows" t-as="row">
+                            <tr t-attf-class="o_adx_table_row #{row._action ? 'o_adx_clickable' : ''}" t-att-data-row="row_index">
+                                <t t-foreach="card.columns" t-as="column">
+                                    <td t-att-class="widget.isText(column) ? 'o_adx_truncate' : 'text-right o_adx_nowrap'"
+                                        t-esc="widget.format(row[column.name], column.format)"/>
+                                </t>
+                                <td t-if="widget.hasButtons(card)" class="text-right o_adx_nowrap">
+                                    <button t-if="row._button" type="button" class="btn btn-sm btn-secondary btn-default o_adx_row_button"
+                                            t-esc="row._button.label"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                <button t-if="(card.rows || []).length > (card.limit || 10)" type="button"
+                        class="btn btn-link btn-sm o_adx_show_all" t-att-data-table="block.key">
+                    <t t-if="state.showAll">Show less</t><t t-if="!state.showAll">Show all</t>
+                </button>
+            </div>
+        </t>
+    </t>
+</templates>
