@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.adx_dashboard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Dashboards" string="Dashboards" name="sk_adx_dashboard_base" groups="base.group_system">
+                    <block title="Indicators">
+                        <setting string="On-time delivery target" help="Target shown on the on-time delivery gauges (%).">
+                            <field name="adx_otd_target"/>
+                        </setting>
+                        <setting help="A delivery done before its deadline counts as on time.">
+                            <field name="adx_early_is_on_time"/>
+                        </setting>
+                        <setting string="Dead stock" help="Products in stock without outgoing move for this number of days.">
+                            <field name="adx_dead_stock_days"/>
+                        </setting>
+                        <setting string="Cost variance alert" help="Manufacturing orders above or below the expected cost by more than this percentage are listed.">
+                            <field name="adx_cost_variance_pct"/>
+                        </setting>
+                    </block>
+                    <block title="Performance">
+                        <setting string="Cache duration" help="Seconds a dashboard result is reused for the same user and filters. 0 disables the cache.">
+                            <field name="adx_cache_ttl"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_adx_dashboard_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'sk_adx_dashboard_base', 'bin_size': False}</field>
+    </record>
+</odoo>
