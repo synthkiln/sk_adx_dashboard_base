@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.adx_dashboard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Dashboards" string="Dashboards" data-key="sk_adx_dashboard_base"
+                     groups="base.group_system">
+                    <h2>Indicators</h2>
+                    <div class="row mt16 o_settings_container" name="adx_indicators">
+                        <div class="col-12 col-lg-6 o_setting_box" id="adx_otd_target">
+                            <div class="o_setting_right_pane">
+                                <label for="adx_otd_target" string="On-time delivery target"/>
+                                <div class="text-muted">Target shown on the on-time delivery gauges (%).</div>
+                                <div class="content-group mt16"><field name="adx_otd_target"/></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="adx_early_is_on_time">
+                            <div class="o_setting_left_pane"><field name="adx_early_is_on_time"/></div>
+                            <div class="o_setting_right_pane">
+                                <label for="adx_early_is_on_time"/>
+                                <div class="text-muted">A delivery done before its deadline counts as on time.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="adx_dead_stock_days">
+                            <div class="o_setting_right_pane">
+                                <label for="adx_dead_stock_days" string="Dead stock"/>
+                                <div class="text-muted">Products in stock without outgoing move for this number of days.</div>
+                                <div class="content-group mt16"><field name="adx_dead_stock_days"/></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="adx_cost_variance_pct">
+                            <div class="o_setting_right_pane">
+                                <label for="adx_cost_variance_pct" string="Cost variance alert"/>
+                                <div class="text-muted">Manufacturing orders above or below the expected cost by more than this percentage are listed.</div>
+                                <div class="content-group mt16"><field name="adx_cost_variance_pct"/></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h2>Performance</h2>
+                    <div class="row mt16 o_settings_container" name="adx_performance">
+                        <div class="col-12 col-lg-6 o_setting_box" id="adx_cache_ttl">
+                            <div class="o_setting_right_pane">
+                                <label for="adx_cache_ttl" string="Cache duration"/>
+                                <div class="text-muted">Seconds a dashboard result is reused for the same user and filters. 0 disables the cache.</div>
+                                <div class="content-group mt16"><field name="adx_cache_ttl"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_adx_dashboard_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'sk_adx_dashboard_base', 'bin_size': False}</field>
+    </record>
+</odoo>

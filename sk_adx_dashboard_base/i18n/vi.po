@@ -1,0 +1,606 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sk_adx_dashboard_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0-20250909\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 13:14+0000\n"
+"PO-Revision-Date: 2026-11-27 13:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/formatters.js:0
+#, python-format
+msgid "%s days"
+msgstr "%s ngày"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/formatters.js:0
+#, python-format
+msgid "%s h"
+msgstr "%s giờ"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "A delivery done before its deadline counts as on time."
+msgstr "Giao hàng trước hạn được tính là đúng hạn."
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model,name:sk_adx_dashboard_base.model_adx_dashboard_mixin
+msgid "ADX Dashboard Service Mixin"
+msgstr "ADX Dashboard - Mixin dịch vụ"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model,name:sk_adx_dashboard_base.model_adx_dashboard_demo
+msgid "ADX Dashboard – Demo (contacts)"
+msgstr "ADX Dashboard – Demo (liên hệ)"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.xml:0
+#, python-format
+msgid "All"
+msgstr "Tất cả"
+
+#. module: sk_adx_dashboard_base
+#: model:res.groups,comment:sk_adx_dashboard_base.group_dashboard_manager
+msgid "Also sees the Executive and Finance dashboards."
+msgstr "Xem thêm dashboard Điều hành và Tài chính."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/dashboard_layout.xml:0
+#, python-format
+msgid "Auto refresh"
+msgstr "Tự làm mới"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/dashboard_layout.xml:0
+#, python-format
+msgid "Auto refresh: off"
+msgstr "Tự làm mới: tắt"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Cache duration"
+msgstr "Thời gian lưu đệm"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,field_description:sk_adx_dashboard_base.field_res_config_settings__adx_cache_ttl
+msgid "Cache duration (seconds)"
+msgstr "Thời gian lưu đệm (giây)"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Companies share"
+msgstr "Tỷ lệ công ty"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Companies with email and phone"
+msgstr "Công ty có email và điện thoại"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model,name:sk_adx_dashboard_base.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.ui.menu,name:sk_adx_dashboard_base.menu_dashboard_configuration
+msgid "Configuration"
+msgstr "Cấu hình"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Contact completeness"
+msgstr "Mức đầy đủ thông tin liên hệ"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Contacts"
+msgstr "Liên hệ"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Contacts by country"
+msgstr "Liên hệ theo quốc gia"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Contacts with email"
+msgstr "Liên hệ có email"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Contacts without email"
+msgstr "Liên hệ chưa có email"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Cost variance alert"
+msgstr "Cảnh báo chênh lệch chi phí"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,field_description:sk_adx_dashboard_base.field_res_config_settings__adx_cost_variance_pct
+msgid "Cost variance alert (%)"
+msgstr "Cảnh báo chênh lệch chi phí (%)"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Country"
+msgstr "Quốc gia"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Custom"
+msgstr "Tùy chọn"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/dashboard/adx_dashboard.js:0
+#, python-format
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,help:sk_adx_dashboard_base.field_res_config_settings__adx_cache_ttl
+msgid ""
+"Dashboard results are cached per user and filters for this duration. 0 "
+"disables the cache."
+msgstr "Kết quả dashboard được lưu đệm theo người dùng và bộ lọc trong khoảng thời gian này. 0 để tắt lưu đệm."
+
+#. module: sk_adx_dashboard_base
+#: model:ir.module.category,name:sk_adx_dashboard_base.module_category_dashboards
+#: model:ir.ui.menu,name:sk_adx_dashboard_base.menu_dashboard_root
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Dashboards"
+msgstr "Dashboard"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Dead stock"
+msgstr "Hàng tồn chết"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,field_description:sk_adx_dashboard_base.field_res_config_settings__adx_dead_stock_days
+msgid "Dead stock after (days)"
+msgstr "Tồn kho chết sau (ngày)"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.ui.menu,name:sk_adx_dashboard_base.menu_dashboard_demo
+msgid "Demo"
+msgstr "Demo"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.actions.client,name:sk_adx_dashboard_base.action_adx_dashboard_demo
+msgid "Demo Dashboard"
+msgstr "Dashboard Demo"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,field_description:sk_adx_dashboard_base.field_res_config_settings__adx_early_is_on_time
+msgid "Early deliveries count as on time"
+msgstr "Giao sớm tính là đúng hạn"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/dashboard_layout.xml:0
+#, python-format
+msgid "Every"
+msgstr "Mỗi"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/table_card.xml:0
+#, python-format
+msgid "Export to Excel"
+msgstr "Xuất ra Excel"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Indicators"
+msgstr "Chỉ số"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Individuals"
+msgstr "Cá nhân"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_mixin.py:0
+#, python-format
+msgid "Install %(app)s to see this indicator."
+msgstr "Cài %(app)s để xem chỉ số này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Last 12 months"
+msgstr "12 tháng gần nhất"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.ui.menu,name:sk_adx_dashboard_base.menu_dashboard_management
+msgid "Management"
+msgstr "Quản lý"
+
+#. module: sk_adx_dashboard_base
+#: model:res.groups,name:sk_adx_dashboard_base.group_dashboard_manager
+msgid "Manager"
+msgstr "Quản lý"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid ""
+"Manufacturing orders above or below the expected cost by more than this "
+"percentage are listed."
+msgstr "Liệt kê các lệnh sản xuất có chi phí cao hơn hoặc thấp hơn dự kiến quá tỷ lệ này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "New contacts"
+msgstr "Liên hệ mới"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "New contacts by type"
+msgstr "Liên hệ mới theo loại"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "New contacts per month"
+msgstr "Liên hệ mới theo tháng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "No comparison"
+msgstr "Không so sánh"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "No country"
+msgstr "Chưa có quốc gia"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/chart_card.xml:0
+#: code:addons/sk_adx_dashboard_base/static/src/components/empty_state.xml:0
+#: code:addons/sk_adx_dashboard_base/static/src/components/heatmap_card.xml:0
+#: code:addons/sk_adx_dashboard_base/static/src/components/table_card.xml:0
+#, python-format
+msgid "No data for this period."
+msgstr "Không có dữ liệu trong kỳ này."
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "On-time delivery target"
+msgstr "Mục tiêu giao hàng đúng hạn"
+
+#. module: sk_adx_dashboard_base
+#: model:ir.model.fields,field_description:sk_adx_dashboard_base.field_res_config_settings__adx_otd_target
+msgid "On-time delivery target (%)"
+msgstr "Mục tiêu giao hàng đúng hạn (%)"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Other"
+msgstr "Khác"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Other countries"
+msgstr "Quốc gia khác"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Performance"
+msgstr "Hiệu năng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Previous period"
+msgstr "Kỳ trước"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Product categories"
+msgstr "Nhóm sản phẩm"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Products in stock without outgoing move for this number of days."
+msgstr "Sản phẩm còn tồn nhưng không có lượt xuất trong số ngày này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/dashboard_layout.xml:0
+#, python-format
+msgid "Refresh"
+msgstr "Làm mới"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Sales"
+msgstr "Bán hàng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Sales orders"
+msgstr "Đơn bán"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Sales teams"
+msgstr "Đội bán hàng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Salespersons"
+msgstr "Nhân viên bán hàng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Same month last year"
+msgstr "Cùng tháng năm trước"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Same period last year"
+msgstr "Cùng kỳ năm trước"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid ""
+"Seconds a dashboard result is reused for the same user and filters. 0 "
+"disables the cache."
+msgstr "Số giây kết quả dashboard được dùng lại cho cùng người dùng và bộ lọc. 0 để tắt lưu đệm."
+
+#. module: sk_adx_dashboard_base
+#: model:res.groups,comment:sk_adx_dashboard_base.group_dashboard_user
+msgid "Sees the dashboards of the business areas the user has access to."
+msgstr "Xem dashboard của các mảng nghiệp vụ mà người dùng có quyền truy cập."
+
+#. module: sk_adx_dashboard_base
+#: model:ir.actions.act_window,name:sk_adx_dashboard_base.action_adx_dashboard_settings
+#: model:ir.ui.menu,name:sk_adx_dashboard_base.menu_dashboard_settings
+msgid "Settings"
+msgstr "Thiết lập"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Share"
+msgstr "Tỷ trọng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/table_card.xml:0
+#, python-format
+msgid "Show all"
+msgstr "Xem tất cả"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/table_card.xml:0
+#, python-format
+msgid "Show less"
+msgstr "Thu gọn"
+
+#. module: sk_adx_dashboard_base
+#: model_terms:ir.ui.view,arch_db:sk_adx_dashboard_base.res_config_settings_view_form
+msgid "Target shown on the on-time delivery gauges (%)."
+msgstr "Mục tiêu hiển thị trên đồng hồ giao hàng đúng hạn (%)."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/dashboard/adx_dashboard.js:0
+#, python-format
+msgid "The dashboard could not be loaded."
+msgstr "Không tải được dashboard."
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_mixin.py:0
+#, python-format
+msgid "This card could not be computed."
+msgstr "Không tính được thẻ này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/card_boundary.js:0
+#: code:addons/sk_adx_dashboard_base/static/src/components/card_error_boundary.js:0
+#, python-format
+msgid "This card could not be displayed."
+msgstr "Không hiển thị được thẻ này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "This month"
+msgstr "Tháng này"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "This quarter"
+msgstr "Quý này"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "This week"
+msgstr "Tuần này"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "This year"
+msgstr "Năm nay"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Today"
+msgstr "Hôm nay"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Top countries"
+msgstr "Quốc gia nhiều liên hệ nhất"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "Total contacts"
+msgstr "Tổng liên hệ"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/dashboard/adx_dashboard.js:0
+#, python-format
+msgid "Updated %s"
+msgstr "Cập nhật lúc %s"
+
+#. module: sk_adx_dashboard_base
+#: model:res.groups,name:sk_adx_dashboard_base.group_dashboard_user
+msgid "User"
+msgstr "Người dùng"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/filter_bar.js:0
+#, python-format
+msgid "Warehouses"
+msgstr "Kho"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "With email"
+msgstr "Có email"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_demo.py:0
+#, python-format
+msgid "With email and phone"
+msgstr "Có email và điện thoại"
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_mixin.py:0
+#, python-format
+msgid "You are not allowed to open this dashboard."
+msgstr "Bạn không có quyền mở dashboard này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-python
+#: code:addons/sk_adx_dashboard_base/models/adx_dashboard_mixin.py:0
+#, python-format
+msgid "You do not have access to the data of this card."
+msgstr "Bạn không có quyền xem dữ liệu của thẻ này."
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/dashboard_layout.xml:0
+#, python-format
+msgid "min"
+msgstr "phút"
+
+#. module: sk_adx_dashboard_base
+#. odoo-javascript
+#: code:addons/sk_adx_dashboard_base/static/src/components/kpi_card.js:0
+#, python-format
+msgid "vs %s"
+msgstr "so với %s"
