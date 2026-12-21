@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sk_adx_dashboard_base.FilterBar">
+        <div class="o_adx_filter_bar d-flex flex-wrap align-items-center gap-2">
+            <select class="form-select form-select-sm w-auto o_adx_period" t-on-change="(ev) => this.onSelect('period', ev)">
+                <option t-foreach="periods" t-as="p" t-key="p[0]" t-att-value="p[0]"
+                        t-att-selected="props.filters.period === p[0]" t-esc="p[1]"/>
+            </select>
+            <t t-if="props.filters.period === 'custom'">
+                <input type="date" class="form-control form-control-sm w-auto o_adx_date_from"
+                       t-att-value="props.filters.date_from" t-on-change="(ev) => this.onSelect('date_from', ev)"/>
+                <span>→</span>
+                <input type="date" class="form-control form-control-sm w-auto o_adx_date_to"
+                       t-att-value="props.filters.date_to" t-on-change="(ev) => this.onSelect('date_to', ev)"/>
+            </t>
+            <select class="form-select form-select-sm w-auto o_adx_compare" t-on-change="(ev) => this.onSelect('compare', ev)">
+                <option t-foreach="compares" t-as="c" t-key="c[0]" t-att-value="c[0]"
+                        t-att-selected="props.filters.compare === c[0]" t-esc="c[1]"/>
+            </select>
+            <Dropdown t-foreach="multiFilters" t-as="filter" t-key="filter.key"
+                      togglerClass="'btn btn-sm btn-light o_adx_filter_' + filter.key">
+                <t t-set-slot="toggler">
+                    <i class="fa fa-filter me-1"/><t t-esc="selectedLabel(filter)"/>
+                </t>
+                <DropdownItem t-foreach="filter.options" t-as="option" t-key="option.id"
+                              onSelected="() => this.toggle(filter, option)" parentClosingMode="'none'">
+                    <i t-attf-class="fa fa-fw me-1 {{ isSelected(filter, option) ? 'fa-check' : '' }}"/>
+                    <t t-esc="option.name"/>
+                </DropdownItem>
+                <div class="dropdown-divider"/>
+                <DropdownItem onSelected="() => this.clear(filter)">All</DropdownItem>
+            </Dropdown>
+        </div>
+    </t>
+</templates>
